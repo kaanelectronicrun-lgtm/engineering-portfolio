@@ -1,10 +1,45 @@
-# Kaan Akcan — Software, Applied AI & Engineering Portfolio
+# Kaan Akcan — Hardware Design & Applied AI
 
-> Software and Applied AI Engineer with an Electrical & Electronics Engineering foundation.
-> I build AI-backed APIs, computer-vision pipelines, engineering simulators and native applications with measurable evaluation and testable architecture.
+I design medical electronics and build software that helps engineers test designs before making a board. Here are three questions I explored with simulation, PCB analysis and AI-assisted automation.
 
 **Training:** High-Speed System Design · Power Electronics System Design — eDevre  
 **Contact:** kaan.electronic.run@gmail.com · [LinkedIn](https://linkedin.com/in/kaanakcan)
+
+---
+
+## Hardware and AI highlights
+
+[AVEA](#avea) · [SİPİ](#sipi) · [Ansys SIwave](#siwave) · [More projects](#table-of-contents)
+
+### AVEA
+
+**Does the same motor movement always deliver the same amount of fluid?** In a non-clinical syringe pump simulation, the piston travelled almost the same distance in both runs. Restricting the line sharply reduced the volume that reached the outlet.
+
+![AVEA Godot view and simulated outlet volumes after 304 motor steps: 42.79 microlitres with normal flow and 0.076 with restricted flow](assets/avea-flow.png)
+
+I ran the firmware in **Renode**, used **LTspice** to model the motor drive and fed the resulting currents into **OpenModelica** to calculate motion, pressure and flow. **Godot** let me replay the mechanism alongside the measurements.
+
+In a separate braking study, **Renode and ngspice** let me repeat 32 scenarios under both load conditions. **All 64 simulations met the motion and current limits.** These are simulation results, not physical or clinical validation.
+
+### SIPI
+
+**Which traces need a closer look before fabrication?** I built **SİPİ** to turn an **Altium Designer** board into a review report. On a six-layer demo board, it flagged two issues: one data trace outside its impedance range and excessive coupling between two nearby signals.
+
+![SİPİ six-layer example: 67.9 ohms against a 45–55 ohm range, and 6.2 percent crosstalk against a 3 percent limit](assets/sipi-review.png)
+
+The report points to the affected traces, so I can review width and spacing in Altium. For an independent check of a trace model, I used **openEMS** to compare a full-wave simulation with a hand calculation. They agreed within **0.46%** on the bare microstrip.
+
+[View the openEMS comparison](https://github.com/kaanelectronicrun-lgtm/pcb-fullwave-z0-golden)
+
+### SIwave
+
+**How do I check hundreds of connections without repeating the same setup?** I connected **Claude Code and Codex** to **Ansys SIwave** through a Python interface. The assistants could start analyses and collect results, while SIwave calculated impedance. I compared those results with targets from component documentation.
+
+![TI J722S analysis coverage over 17 runs: all 530 selected single-ended traces and 122 differential pairs checked](assets/siwave-coverage.png)
+
+The counts show **analysis coverage**, not how many traces passed. Recording each run made it possible to revisit a result without repeating the entire study.
+
+**Related open-source tools:** [Check AI-extracted values against datasheets](https://github.com/kaanelectronicrun-lgtm/vlm-datasheet-extractor) · [Generate circuit models with ChipLens](https://github.com/kaanelectronicrun-lgtm/chiplens-core)
 
 ---
 
