@@ -1,6 +1,6 @@
 # Kaan Akcan — Hardware Design & Applied AI
 
-I design medical electronics and build software that helps engineers test designs before making a board. Here are three questions I explored with simulation, PCB analysis and AI-assisted automation.
+I design circuit boards for dental equipment. Outside work, I write software to check PCB layouts, run simulations and look up component data. Here are a few projects and what I learned from them.
 
 **Training:** High-Speed System Design · Power Electronics System Design — eDevre  
 **Contact:** kaan.electronic.run@gmail.com · [LinkedIn](https://linkedin.com/in/kaanakcan)
@@ -13,31 +13,33 @@ I design medical electronics and build software that helps engineers test design
 
 ### AVEA
 
-**Does the same motor movement always deliver the same amount of fluid?** In a non-clinical syringe pump simulation, the piston travelled almost the same distance in both runs. Restricting the line sharply reduced the volume that reached the outlet.
+In two runs of my syringe pump simulation, the motor took 304 steps and the piston moved about 96 µm both times. The difference showed up at the outlet: 42.79 µL with the line open, just 0.076 µL with the line restricted.
 
 ![AVEA Godot view and simulated outlet volumes after 304 motor steps: 42.79 microlitres with normal flow and 0.076 with restricted flow](assets/avea-flow.png)
 
-I ran the firmware in **Renode**, used **LTspice** to model the motor drive and fed the resulting currents into **OpenModelica** to calculate motion, pressure and flow. **Godot** let me replay the mechanism alongside the measurements.
+I ran the firmware in Renode and modelled the drive circuit in LTspice. I then used the winding currents in OpenModelica to calculate piston movement, pressure and flow. The Godot replay above lets me pause the mechanism and compare those values at the same instant.
 
-In a separate braking study, **Renode and ngspice** let me repeat 32 scenarios under both load conditions. **All 64 simulations met the motion and current limits.** These are simulation results, not physical or clinical validation.
+I also tested motor braking in Renode and ngspice. I ran each of 32 parameter sets twice, once with each load. All 64 runs stayed within the motion and current limits. This was a simulation study only, with no physical or clinical validation.
 
 ### SIPI
 
-**Which traces need a closer look before fabrication?** I built **SİPİ** to turn an **Altium Designer** board into a review report. On a six-layer demo board, it flagged two issues: one data trace outside its impedance range and excessive coupling between two nearby signals.
+I use SİPİ to find traces worth a second look in Altium Designer. On a six-layer demo board, the report pointed me to a narrow section of a data line and a clock trace running alongside an SPI signal.
 
 ![SİPİ six-layer example: 67.9 ohms against a 45–55 ohm range, and 6.2 percent crosstalk against a 3 percent limit](assets/sipi-review.png)
 
-The report points to the affected traces, so I can review width and spacing in Altium. For an independent check of a trace model, I used **openEMS** to compare a full-wave simulation with a hand calculation. They agreed within **0.46%** on the bare microstrip.
+The first issue was trace impedance. The second was crosstalk. Having the trace names and layer in the report tells me where to check width and spacing in the layout.
+
+In a separate study, I calculated the impedance of a bare microstrip by hand and compared it with openEMS. The two values differed by 0.46%. Adding solder mask to the simulation widened the gap to 3.45%.
 
 [View the openEMS comparison](https://github.com/kaanelectronicrun-lgtm/pcb-fullwave-z0-golden)
 
 ### SIwave
 
-**How do I check hundreds of connections without repeating the same setup?** I connected **Claude Code and Codex** to **Ansys SIwave** through a Python interface. The assistants could start analyses and collect results, while SIwave calculated impedance. I compared those results with targets from component documentation.
+I wrote a Python interface so I could start Ansys SIwave runs and collect the results from Claude Code or Codex. SIwave did the impedance calculations. I took the targets from the component documentation.
 
 ![TI J722S analysis coverage over 17 runs: all 530 selected single-ended traces and 122 differential pairs checked](assets/siwave-coverage.png)
 
-The counts show **analysis coverage**, not how many traces passed. Recording each run made it possible to revisit a result without repeating the entire study.
+I kept the results of all 17 runs on the TI J722S board so I could look up an individual trace later. The figures above count the traces and pairs I checked, including any outside their target range.
 
 ---
 
@@ -47,37 +49,37 @@ The counts show **analysis coverage**, not how many traces passed. Recording eac
 
 ### Datasheet Extractor
 
-**Can I trace a model's answer back to the datasheet?** I used **Gemini** to read a page image and quote the source for each value. **PyMuPDF** then checked both the value and the quote against the original PDF text.
+When I look up a component, I want to see where a value came from. I asked Gemini to return a short quote with each value it read from a datasheet image. A Python script uses PyMuPDF to look for both in the original document.
 
 ![First-page checks on four TI datasheets. Numbers and identifiers matched the text; all four logo-only manufacturer names needed review.](assets/ai-datasheets.png)
 
-The check caught a useful distinction: a model can read a logo even when the PDF has no text for it. I flagged those names for review. A text match still needs engineering judgment: the right number can belong to the wrong specification.
+On all four sample pages, Gemini read the manufacturer’s name from the logo. The name wasn’t in the PDF text, so the script marked it for review. I still check the context of a match: the same voltage can appear in several rows of a table.
 
 [Source code](https://github.com/kaanelectronicrun-lgtm/vlm-datasheet-extractor) · [Four sample results](https://github.com/kaanelectronicrun-lgtm/vlm-datasheet-extractor/blob/HEAD/results/summary.md)
 
 ### ChipLens
 
-**How can an AI assistant generate a model I can inspect?** I gave assistants access to my modelling tools through **MCP**. **Python and NumPy** calculate the electrical response, and a separate circuit solver checks the generated model.
+ChipLens turns component data into SPICE and Touchstone files. I use NumPy to calculate the electrical response, then run the generated circuit through a separate solver for comparison. I added an MCP interface so I can run the same tools from an AI assistant.
 
-The desktop and command-line tools cover **18 component families**. I published the capacitor and inductor calculations separately so other engineers can reproduce the checks.
+The full application covers 18 component families. The public repository below contains the capacitor and inductor models.
 
 [Open-source core](https://github.com/kaanelectronicrun-lgtm/chiplens-core) · [See the model generator in use](#s2p-model-generator--datasheet-to-simulation-models)
 
 ### Nexus and Synapse
 
-**Where did this design rule come from?** I built a local search tool for my **Obsidian** engineering notes. Exact search finds part numbers, **pgvector** finds related ideas, and **Neo4j** follows links between notes. The assistant cites the source or reports that it lacks enough evidence.
+I keep my engineering notes in Obsidian. Sometimes I remember the part number; other times I only remember the problem I was trying to solve. I built a local search tool that handles both and links me back to the original note.
 
 ![Three ways to retrieve engineering notes: exact matches, related concepts and linked records. The assistant cites a source or flags missing evidence.](assets/ai-search.png)
 
-I ran the assistant locally on a **4 GB GPU**. Loading one **Ollama** model at a time and shortening its input resolved the out-of-memory errors.
+The main constraint was my 4 GB GPU. I kept running out of memory until I loaded one Ollama model at a time and shortened the context window.
 
 ### MotorBoard
 
-**Does a better training score produce better PCB routes?** I used **PyTorch** to train a model on examples of routing decisions and **KiCad** board data to evaluate what happened when the model had to choose successive moves.
+I trained a PyTorch model to predict the next move when routing a PCB. For the second test, I let it choose successive moves on KiCad board data. Each choice changed the options available on the next step.
 
 ![MotorBoard study: 22,598 training actions from 281 boards; evaluation covered 4,115 cases across 294 board families.](assets/ai-routing.png)
 
-The model improved on recorded examples, but that improvement did not carry over to completed routes. **I held back the release** and kept the routing evaluation as the deciding test.
+The model got better at predicting individual moves. Across 4,115 test cases, that didn’t lead to better routes, so I decided not to release it.
 
 ---
 
@@ -105,7 +107,7 @@ The model improved on recorded examples, but that improvement did not carry over
 
 ### Sentinel AI — Factory Safety Copilot
 
-**How can a reviewer see what happened before and after a safety alert?** I used **YOLO and OpenCV** to track people across frames and flag potential protective equipment or restricted-zone incidents. The prototype runs detection locally. A reviewer decides whether to send selected frames to **GPT** for a second opinion.
+I built this prototype to review factory footage around a safety alert. YOLO and OpenCV track people across frames and flag possible issues such as entering a restricted area. Detection runs locally. Sending selected frames to GPT requires the reviewer’s approval.
 
 ![Illustrated Sentinel AI workflow: local video review, optional AI check with approval, then an annotated clip and report.](assets/ai-sentinel.png)
 
@@ -199,7 +201,7 @@ I compared **PyTorch and OpenVINO** on the same video tasks and evaluated whole 
 
 ### Steel Surface Defect Classifier
 
-**Can a small model distinguish cracks from other surface marks?** I trained a four-class **TensorFlow** classifier and exported it to **ONNX**. The 1.3 MB model runs on a Windows CPU without a Python installation.
+I trained a small TensorFlow model to sort steel surface images into four classes. Exporting it to ONNX let me package it in a Windows app that runs on the CPU without a separate Python installation.
 
 ![Steel inspection: 313 of 315 held-out images correctly classified. Two other surface defects were classified as cracks.](assets/ai-steel.png)
 
