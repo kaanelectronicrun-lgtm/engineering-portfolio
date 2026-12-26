@@ -1,6 +1,8 @@
 # Kaan Akcan — Hardware Design & Applied AI
 
-I design circuit boards for dental equipment. Outside work, I write software to check PCB layouts, run simulations and look up component data. Here are a few projects and what I learned from them.
+From February 2022 to October 2025, I worked in R&D at Öncü Dental on circuit boards for an endodontic motor and the Dentac Vega dental curing light. The Vega is now on the market.
+
+In my own projects, I write software to check PCB layouts, run simulations and look up component data.
 
 **Training:** High-Speed System Design · Power Electronics System Design — eDevre  
 **Contact:** kaan.electronic.run@gmail.com · [LinkedIn](https://linkedin.com/in/kaanakcan)
