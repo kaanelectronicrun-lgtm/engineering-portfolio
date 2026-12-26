@@ -1,6 +1,11 @@
 # Kaan Akcan — Hardware Design & Applied AI
 
-From February 2022 to October 2025, I worked in R&D at Öncü Dental on circuit boards for an endodontic motor and the Dentac Vega dental curing light. The Vega is now on the market.
+From February 2022 to October 2025, I worked on two dental devices in the R&D team at Öncü Dental:
+
+- **Endodontic motor:** The six-layer board drove a brushless DC (BLDC) motor and used a magnetic encoder for position feedback.
+- **Dentac Vega curing light:** I worked on the current control circuit on the four-layer board. The Vega is now on the market.
+
+Both devices had a monochrome display, a power button and buttons for navigating the menus. I also worked on the transmitter and receiver circuits for wireless charging.
 
 In my own projects, I write software to check PCB layouts, run simulations and look up component data.
 
