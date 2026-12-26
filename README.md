@@ -9,7 +9,7 @@ I design medical electronics and build software that helps engineers test design
 
 ## Hardware and AI highlights
 
-[AVEA](#avea) · [SİPİ](#sipi) · [Ansys SIwave](#siwave) · [More projects](#table-of-contents)
+[AVEA](#avea) · [SİPİ](#sipi) · [Ansys SIwave](#siwave) · **[Applied AI](#applied-ai)** · [More projects](#table-of-contents)
 
 ### AVEA
 
@@ -39,12 +39,51 @@ The report points to the affected traces, so I can review width and spacing in A
 
 The counts show **analysis coverage**, not how many traces passed. Recording each run made it possible to revisit a result without repeating the entire study.
 
-**Related open-source tools:** [Check AI-extracted values against datasheets](https://github.com/kaanelectronicrun-lgtm/vlm-datasheet-extractor) · [Generate circuit models with ChipLens](https://github.com/kaanelectronicrun-lgtm/chiplens-core)
+---
+
+## Applied AI
+
+[Datasheets](#datasheet-extractor) · [Circuit models](#chiplens) · [Engineering search](#nexus-and-synapse) · [PCB routing](#motorboard) · [Factory safety](#sentinel-ai--factory-safety-copilot) · [Steel inspection](#steel-surface-defect-classifier)
+
+### Datasheet Extractor
+
+**Can I trace a model's answer back to the datasheet?** I used **Gemini** to read a page image and quote the source for each value. **PyMuPDF** then checked both the value and the quote against the original PDF text.
+
+![First-page checks on four TI datasheets. Numbers and identifiers matched the text; all four logo-only manufacturer names needed review.](assets/ai-datasheets.png)
+
+The check caught a useful distinction: a model can read a logo even when the PDF has no text for it. I flagged those names for review. A text match still needs engineering judgment: the right number can belong to the wrong specification.
+
+[Source code](https://github.com/kaanelectronicrun-lgtm/vlm-datasheet-extractor) · [Four sample results](https://github.com/kaanelectronicrun-lgtm/vlm-datasheet-extractor/blob/HEAD/results/summary.md)
+
+### ChipLens
+
+**How can an AI assistant generate a model I can inspect?** I gave assistants access to my modelling tools through **MCP**. **Python and NumPy** calculate the electrical response, and a separate circuit solver checks the generated model.
+
+The desktop and command-line tools cover **18 component families**. I published the capacitor and inductor calculations separately so other engineers can reproduce the checks.
+
+[Open-source core](https://github.com/kaanelectronicrun-lgtm/chiplens-core) · [See the model generator in use](#s2p-model-generator--datasheet-to-simulation-models)
+
+### Nexus and Synapse
+
+**Where did this design rule come from?** I built a local search tool for my **Obsidian** engineering notes. Exact search finds part numbers, **pgvector** finds related ideas, and **Neo4j** follows links between notes. The assistant cites the source or reports that it lacks enough evidence.
+
+![Three ways to retrieve engineering notes: exact matches, related concepts and linked records. The assistant cites a source or flags missing evidence.](assets/ai-search.png)
+
+I ran the assistant locally on a **4 GB GPU**. Loading one **Ollama** model at a time and shortening its input resolved the out-of-memory errors.
+
+### MotorBoard
+
+**Does a better training score produce better PCB routes?** I used **PyTorch** to train a model on examples of routing decisions and **KiCad** board data to evaluate what happened when the model had to choose successive moves.
+
+![MotorBoard study: 22,598 training actions from 281 boards; evaluation covered 4,115 cases across 294 board families.](assets/ai-routing.png)
+
+The model improved on recorded examples, but that improvement did not carry over to completed routes. **I held back the release** and kept the routing evaluation as the deciding test.
 
 ---
 
 ## Table of Contents
 
+- [Applied AI: datasheets, circuit models, engineering search and PCB routing](#applied-ai)
 - [Featured Software & AI Projects](#featured-software--ai-projects)
   - [Sentinel AI](#sentinel-ai--factory-safety-copilot)
   - [Sophon Mobile](#sophon-mobile--android-engineering-app)
@@ -66,16 +105,11 @@ The counts show **analysis coverage**, not how many traces passed. Recording eac
 
 ### Sentinel AI — Factory Safety Copilot
 
-> Local-first video analysis product that turns factory-camera evidence into structured, reviewable safety findings.
+**How can a reviewer see what happened before and after a safety alert?** I used **YOLO and OpenCV** to track people across frames and flag potential protective equipment or restricted-zone incidents. The prototype runs detection locally. A reviewer decides whether to send selected frames to **GPT** for a second opinion.
 
-**Stack:** Python · FastAPI · OpenAI Responses API · Pydantic · OpenCV · SQLite · OpenVINO
+![Illustrated Sentinel AI workflow: local video review, optional AI check with approval, then an annotated clip and report.](assets/ai-sentinel.png)
 
-- Detects PPE and restricted-zone risks and produces evidence, severity and recommended actions
-- Uses explicit user approval before GPT verification and validates responses with structured Pydantic models
-- Implements sequential video decoding, anonymous multi-person tracking, polygon zones and temporal event validation
-- Exports annotated MP4, JSON and PDF reports
-- Includes a restart-safe SQLite job queue, role-based access, HttpOnly sessions and PBKDF2-SHA256 password storage
-- Provides reproducible PyTorch/OpenVINO benchmarks and event-level precision, recall, F1 and temporal IoU evaluation
+I compared **PyTorch and OpenVINO** on the same video tasks and evaluated whole incidents rather than individual frames. Reviewers can inspect annotated clips and export findings as PDF or JSON.
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
@@ -165,11 +199,11 @@ The counts show **analysis coverage**, not how many traces passed. Recording eac
 
 ### Steel Surface Defect Classifier
 
-> End-to-end four-class computer-vision pipeline with a bilingual Windows application.
+**Can a small model distinguish cracks from other surface marks?** I trained a four-class **TensorFlow** classifier and exported it to **ONNX**. The 1.3 MB model runs on a Windows CPU without a Python installation.
 
-- Achieved **99.4% accuracy** and **0.993 macro F1** on a held-out 315-image test set
-- Uses shared train/inference preprocessing, stratified 70/15/15 splitting and class weighting
-- Packages a 1.3 MB TensorFlow/ONNX model for CPU inference without requiring Python on the target machine
+![Steel inspection: 313 of 315 held-out images correctly classified. Two other surface defects were classified as cracks.](assets/ai-steel.png)
+
+The two errors both involved other defects being labelled as cracks. I used the [confusion matrix](assets/kardemir-confusion-matrix.png) to identify that pattern. The project used real and synthetic images; the score describes the held-out test set, not factory performance.
 
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white)
 ![ONNX](https://img.shields.io/badge/ONNX_Runtime-005CED?style=flat-square&logo=onnx&logoColor=white)
