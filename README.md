@@ -62,6 +62,16 @@ The three repeated sections along the top edge are the motor phases. For each ph
 
 **Status:** In development. The image shows the v33o PCB layout and illustrative encoder models, not a tested assembly.
 
+#### Engineering highlights
+
+- Passed **114 steady-state simulation checks** across six motor-control profiles at 1,500 rpm.
+- Built a Python tool that caught a startup speed drop and overshoot missed by steady-state checks.
+- Compared MOSFET switching in simulation at 50 kHz and developed reusable checks for comparing simulation results with manufacturer specifications.
+
+![BLDC simulations: ramped vs abrupt source current (6.95 vs 100) and lower vs higher load switching peak (59.34 vs 100), each normalized separately](assets/bldc-simulation-comparisons.svg)
+
+In the averaged motor model, both inputs reached approximately the same final speed. The separate phase A study shows how the switching peak varied with load, not a change in board design.
+
 ### SIPI
 
 I use SİPİ to find traces worth a second look in Altium Designer. On a six-layer demo board, the report pointed me to a narrow section of a data line and a clock trace running alongside an SPI signal.

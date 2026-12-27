@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 324" width="960" height="324" role="img" aria-labelledby="title desc">
+<title id="title">BLDC simulation comparisons</title>
+<desc id="desc">Relative to separate baselines of 100, the ramped source produced 6.95 units of equivalent model current and the lower load produced 59.34 units of single-edge peak current. These are simulations, not hardware measurements.</desc>
+<rect width="960" height="324" rx="16" fill="#102337"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#f5f9ff">
+<g font-size="15" font-weight="bold" letter-spacing="1.5" fill="#77dace"><text x="30" y="36">01 / AVERAGED MOTOR MODEL</text><text x="510" y="36">02 / SINGLE SWITCHING EDGE</text></g>
+<path d="M480 25V250M30 263H930" stroke="#39526b"/>
+<g font-size="23" font-weight="bold"><text x="30" y="75">Equivalent model current</text><text x="510" y="75">Phase A peak current</text></g>
+<g font-size="18"><text x="30" y="118">Abrupt source</text><text x="510" y="118">Higher load</text><text x="30" y="193">Ramped source</text><text x="510" y="193">Lower load</text></g>
+<g font-size="19" font-weight="bold" text-anchor="end"><text x="450" y="118">100</text><text x="930" y="118">100</text><text x="450" y="193" fill="#77dace">6.95</text><text x="930" y="193" fill="#77dace">59.34</text></g>
+<path d="M30 142h420M510 142h420" stroke="#86b8f7" stroke-width="18"/>
+<path d="M30 217h420M510 217h420" stroke="#293f54" stroke-width="18"/>
+<path d="M30 217h29.19M510 217h249.23" stroke="#55cdbb" stroke-width="18"/>
+<text x="30" y="298" font-size="17" fill="#ccdbea">Simulation only. Each chart uses its own baseline of 100. No physical measurements.</text>
+</g></svg>
