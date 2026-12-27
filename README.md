@@ -68,9 +68,17 @@ The three repeated sections along the top edge are the motor phases. For each ph
 - Built a Python tool that caught a startup speed drop and overshoot missed by steady-state checks.
 - Compared MOSFET switching in simulation at 50 kHz and developed reusable checks for comparing simulation results with manufacturer specifications.
 
-![BLDC simulations: ramped vs abrupt source current (6.95 vs 100) and lower vs higher load switching peak (59.34 vs 100), each normalized separately](assets/bldc-simulation-comparisons.svg)
+#### Soft start in an averaged motor model
 
-In the averaged motor model, both inputs reached approximately the same final speed. The separate phase A study shows how the switching peak varied with load, not a change in board design.
+![Simulated source voltage, equivalent current and motor speed for a voltage step and a ramped source](assets/bldc-soft-start.png)
+
+Ramping the source reduced the initial current peak but increased the time to reach the same final speed. The current shown is the averaged model’s equivalent current, not a measured motor phase current.
+
+#### Phase A switching transient
+
+![Simulated low-side MOSFET current, switch-node voltage and gate voltage at two load levels](assets/bldc-phase-a.png)
+
+At the same switching edge, the lower load reduced the peak MOSFET current by about 41%. A short spike remained at both loads. This comparison isolates the effect of load on one phase, not a change to the board or firmware.
 
 ### SIPI
 
