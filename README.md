@@ -1,16 +1,40 @@
-# Kaan Akcan — Hardware Design & Applied AI
+# Kaan Akcan — PCB Design, Simulation & Engineering Automation
 
-From February 2022 to October 2025, I worked on two dental devices in the R&D team at Öncü Dental:
+I help electronics teams find layout issues before a board revision, build models for circuit simulation and check component data against manufacturer datasheets.
 
-- **Endodontic motor:** The six-layer board drove a brushless DC (BLDC) motor and used a magnetic encoder for position feedback.
-- **Dentac Vega curing light:** I worked on the current control circuit on the four-layer board. The Vega is now on the market.
+[Discuss a project](mailto:kaan.electronic.run@gmail.com?subject=Engineering%20project) · [LinkedIn](https://www.linkedin.com/in/kaanakcan/) · [Browse technical projects](#hardware-and-ai-highlights)
 
-Both devices had a monochrome display, a power button and buttons for navigating the menus. I also worked on the transmitter and receiver circuits for wireless charging.
+## What I can deliver
 
-In my own projects, I write software to check PCB layouts, run simulations and look up component data.
+### PCB layout review
 
-**Training:** High-Speed System Design · Power Electronics System Design — eDevre  
-**Contact:** kaan.electronic.run@gmail.com · [LinkedIn](https://linkedin.com/in/kaanakcan)
+**If you’re preparing a board revision:** send the stack-up, the interfaces of concern and the impedance targets. I can return a prioritized list of traces to inspect, with layer references, the criteria used and suggested changes to routing or spacing.
+
+[See a SİPİ review](#sipi) · [See SIwave coverage on the TI J722S board](#siwave)
+
+### Component models for simulation
+
+**If a component has no suitable model:** share the part number, available curves or Touchstone data, and your frequency range. I can deliver a SPICE or Touchstone file, a response comparison and notes on where the model applies. A solver cross-check tests numerical agreement, not physical accuracy.
+
+[See ChipLens](#chiplens) · [View the S2P workflow](#s2p-model-generator--datasheet-to-simulation-models)
+
+### Datasheet extraction and verification
+
+**If your team copies specifications from PDFs into spreadsheets:** start with a few representative documents and the fields you need. I can deliver a structured table with source excerpts and a review list for ambiguous or unsupported values. For recurring work, I can automate the extraction in Python.
+
+[See the verification method](#datasheet-extractor) · [Inspect four TI examples](https://github.com/kaanelectronicrun-lgtm/vlm-datasheet-extractor/blob/HEAD/results/summary.md)
+
+**Request a quote:** [Email me](mailto:kaan.electronic.run@gmail.com?subject=Project%20scope) with your engineering question, preferred output and deadline. A non-confidential description is enough to start.
+
+## Medical electronics experience
+
+**R&D Engineer · Öncü Dental, Istanbul · February 2022 – October 2025**
+
+I designed the current control circuit for the four-layer Dentac Vega curing light PCB and helped design a six-layer endodontic BLDC motor drive with magnetic encoder feedback. I also contributed to wireless charging transmitter and receiver circuits.
+
+My work included board bring-up, bench testing and production transfer. I used oscilloscopes, logic and spectrum analyzers, an electronic load and a signal generator. I participated in medical EMI/EMC testing and worked with IEC 60601-1 and IEC 60601-1-2 test procedures.
+
+**Training:** PCB Engineering, Electronic System Design, High-Speed System Design and Power Electronics System Design at eDevre; EMC Design at ATAQ.
 
 ---
 
@@ -44,7 +68,7 @@ I use SİPİ to find traces worth a second look in Altium Designer. On a six-lay
 
 ![SİPİ six-layer example: 67.9 ohms against a 45–55 ohm range, and 6.2 percent crosstalk against a 3 percent limit](assets/sipi-review.png)
 
-The first issue was trace impedance. The second was crosstalk. Having the trace names and layer in the report tells me where to check width and spacing in the layout.
+The report flagged a 67.9 Ω section against a 45–55 Ω target and 6.2% crosstalk against a 3% limit. The trace names and layer point to where I would review width and spacing before a revision. I also tested the Altium adapter on a 115-component bill of materials.
 
 In a separate study, I calculated the impedance of a bare microstrip by hand and compared it with openEMS. The two values differed by 0.46%. Adding solder mask to the simulation widened the gap to 3.45%.
 
