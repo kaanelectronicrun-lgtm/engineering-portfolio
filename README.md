@@ -16,7 +16,7 @@ In my own projects, I write software to check PCB layouts, run simulations and l
 
 ## Hardware and AI highlights
 
-[AVEA](#avea) · [SİPİ](#sipi) · [Ansys SIwave](#siwave) · **[Applied AI](#applied-ai)** · [More projects](#table-of-contents)
+[AVEA](#avea) · [BLDC motor driver](#bldc-motor-driver) · [SİPİ](#sipi) · [Ansys SIwave](#siwave) · **[Applied AI](#applied-ai)** · [More projects](#table-of-contents)
 
 ### AVEA
 
@@ -27,6 +27,16 @@ In two runs of my syringe pump simulation, the motor took 304 steps and the pist
 I ran the firmware in Renode and modelled the drive circuit in LTspice. I then used the winding currents in OpenModelica to calculate piston movement, pressure and flow. The Godot replay above lets me pause the mechanism and compare those values at the same instant.
 
 I also tested motor braking in Renode and ngspice. I ran each of 32 parameter sets twice, once with each load. All 64 runs stayed within the motion and current limits. This was a simulation study only, with no physical or clinical validation.
+
+### BLDC motor driver
+
+I’m developing a four-layer, three-phase brushless DC motor driver in KiCad. The STM32G431 controller has an SPI connector for encoder feedback and CAN and RS-485 interfaces for communication.
+
+![3D render of the v33o board with three power stages along the upper edge, a Maxon EC 60 motor and illustrative encoder models](assets/bldc-v33o.jpg)
+
+The three repeated sections along the top edge are the motor phases. For each phase, I paired a UCC27201A gate driver with two BSC026N08 MOSFETs and a 2 mΩ current shunt. The two inner copper layers are dedicated to ground and power.
+
+**Status:** In development. The image shows the v33o PCB layout and illustrative encoder models, not a tested assembly.
 
 ### SIPI
 
@@ -102,6 +112,7 @@ The model got better at predicting individual moves. Across 4,115 test cases, th
   - [Steel Defect Classifier](#steel-surface-defect-classifier)
   - [WallVid2](#wallvid2--native-windows-video-wallpaper)
 - [Hardware Projects](#hardware-projects)
+  - [BLDC motor driver](#bldc-motor-driver)
   - [Wearable BLE Fitness Tracker](#wearable-ble-fitness-tracker--system-architecture)
   - [LDO & PDN Digital Twins](#ldo--pdn-digital-twins)
   - [Full-Wave Z₀ Golden](#full-wave-z-golden--openems-fdtd-vs-quasi-static-reconcile)
